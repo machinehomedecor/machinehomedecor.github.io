@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Machine Home Decor | Luxury Interiors & Living</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blush: #f2c4ce;
+      --blush-light: #fce8ed;
+      --blush-deep: #e8a0b0;
+      --navy: #1a2744;
+      --navy-mid: #253560;
+      --navy-light: #2e4080;
+      --cream: #fdf8f5;
+      --gold: #c9a96e;
+      --white: #ffffff;
+      --text-dark: #1a2744;
+      --text-mid: #4a5568;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: rgba(253,248,245,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(26,39,68,0.08);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 0.9rem 5vw;
+      box-shadow: 0 4px 30px rgba(26,39,68,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--blush-deep); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--blush-deep);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--blush-deep); }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      letter-spacing: 0.1em !important;
+      transition: background 0.3s, transform 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--blush-deep) !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--navy);
+      transition: all 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 5vw 5rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,196,206,0.15) 0%, transparent 70%);
+      top: -100px; left: -150px;
+      pointer-events: none;
+    }
+
+    .hero-left::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,196,206,0.1) 0%, transparent 70%);
+      bottom: 50px; right: -50px;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.3s forwards;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.5s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--blush);
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.65);
+      max-width: 380px;
+      margin-bottom: 2.8rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.7s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.9s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      background: var(--blush);
+      color: var(--navy);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--blush-deep);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    .btn-primary:hover::before { transform: translateX(0); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.6);
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--blush-light);
+      overflow: hidden;
+    }
+
+    .hero-img-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .hero-img-cell {
+      background: var(--blush);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img-cell:nth-child(1) { grid-column: 1; grid-row: 1 / 3; }
+    .hero-img-cell:nth-child(2) { background: var(--blush-deep); }
+    .hero-img-cell:nth-child(3) { background: #d4a0b0; }
+
+    /* Decorative room illustration inside cells */
+    .hero-img-cell svg {
+      width: 100%; height: 100%;
+      opacity: 0.3;
+    }
+
+    .hero-overlay-card {
+      position: absolute;
+      bottom: 2.5rem;
+      left: -2rem;
+      background: var(--white);
+      padding: 1.2rem 1.6rem;
+      box-shadow: 0 20px 60px rgba(26,39,68,0.15);
+      opacity: 0;
+      animation: fadeLeft 0.8s ease 1.2s forwards;
+      z-index: 10;
+    }
+
+    .overlay-card-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      margin-bottom: 0.4rem;
+    }
+    .overlay-card-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .overlay-card-sub {
+      font-size: 0.75rem;
+      color: var(--text-mid);
+      margin-top: 0.2rem;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--navy);
+      padding: 1.1rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(242,196,206,0.2);
+      border-bottom: 1px solid rgba(242,196,206,0.2);
+    }
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: marquee 25s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blush);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .marquee-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--blush-deep);
+      flex-shrink: 0;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 85vh;
+      position: relative;
+    }
+
+    .about-visual {
+      background: var(--blush-light);
+      position: relative;
+      overflow: hidden;
+      min-height: 500px;
+    }
+
+    .about-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.5;
+    }
+
+    .about-accent-box {
+      position: absolute;
+      top: 4rem; right: -1rem;
+      width: 180px;
+      padding: 2rem 1.5rem;
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+    }
+    .accent-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--blush);
+      line-height: 1;
+    }
+    .accent-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.5rem;
+    }
+
+    .about-content {
+      padding: 6rem 8vw 6rem 5vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--blush-deep);
+      margin-bottom: 1.2rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--blush-deep); }
+
+    .section-body {
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: var(--text-mid);
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .about-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .feat-icon {
+      width: 32px; height: 32px;
+      background: var(--blush-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+    .feat-text {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+    .feat-text strong {
+      display: block;
+      color: var(--navy);
+      font-weight: 500;
+      margin-bottom: 0.1rem;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 7rem 7vw;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #services::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,196,206,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .services-header .section-eyebrow { color: var(--blush); }
+    .services-header .section-title { color: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.04);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: background 0.4s ease;
+      border: 1px solid rgba(242,196,206,0.08);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(242,196,206,0.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .service-card:hover { background: rgba(255,255,255,0.07); }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem;
+      font-weight: 300;
+      color: rgba(242,196,206,0.15);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color 0.4s;
+    }
+    .service-card:hover .service-num { color: rgba(242,196,206,0.3); }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-desc {
+      font-size: 0.83rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .service-line {
+      width: 30px; height: 1px;
+      background: var(--blush-deep);
+      margin: 1.5rem 0;
+      transition: width 0.4s ease;
+    }
+    .service-card:hover .service-line { width: 60px; }
+
+    /* ── PROCESS ── */
+    #process {
+      padding: 7rem 7vw;
+      background: var(--cream);
+    }
+
+    .process-header { text-align: center; margin-bottom: 5rem; }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      gap: 2rem;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 2rem;
+      left: calc(12.5% + 1rem);
+      right: calc(12.5% + 1rem);
+      height: 1px;
+      background: linear-gradient(to right, var(--blush-deep), var(--navy));
+      opacity: 0.3;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step-circle {
+      width: 4rem; height: 4rem;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--blush-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      color: var(--navy);
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+      transition: all 0.3s ease;
+    }
+    .process-step:hover .step-circle {
+      background: var(--navy);
+      color: var(--blush);
+      border-color: var(--navy);
+    }
+
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+    .step-desc {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text-mid);
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 7rem 7vw;
+      background: var(--white);
+    }
+
+    .gallery-header { text-align: center; margin-bottom: 3.5rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+    }
+
+    .gallery-item {
+      background: var(--blush-light);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item:nth-child(1) { grid-row: 1 / 3; min-height: 500px; }
+    .gallery-item:nth-child(2) { min-height: 240px; background: var(--blush); }
+    .gallery-item:nth-child(3) { min-height: 240px; background: #c8a0b0; }
+    .gallery-item:nth-child(4) { min-height: 240px; background: var(--blush-deep); }
+    .gallery-item:nth-child(5) { min-height: 240px; background: var(--navy); grid-column: 3; }
+
+    .gallery-label {
+      position: absolute;
+      bottom: 1.2rem; left: 1.2rem;
+      background: var(--white);
+      padding: 0.4rem 0.9rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .gallery-svg {
+      width: 100%; height: 100%;
+      min-height: inherit;
+      opacity: 0.25;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 7rem 7vw;
+      background: var(--blush-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #testimonials::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30rem;
+      color: rgba(242,196,206,0.35);
+      position: absolute;
+      top: -5rem;
+      left: -2rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .testimonials-header { text-align: center; margin-bottom: 4rem; position: relative; }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 2.5rem;
+      box-shadow: 0 4px 30px rgba(26,39,68,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(26,39,68,0.1);
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 1.2rem;
+    }
+    .star {
+      width: 14px; height: 14px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-weight: 600;
+    }
+    .author-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--navy);
+    }
+    .author-loc {
+      font-size: 0.75rem;
+      color: var(--text-mid);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-left {
+      background: var(--navy);
+      padding: 7rem 5vw 7rem 7vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-left::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,196,206,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-left .section-eyebrow { color: var(--blush); }
+    .contact-left .section-title { color: var(--white); }
+    .contact-left .section-body { color: rgba(255,255,255,0.55); }
+
+    .contact-details {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(242,196,206,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blush);
+      margin-bottom: 0.2rem;
+    }
+    .contact-value {
+      font-size: 0.9rem;
+      color: var(--white);
+    }
+
+    .contact-right {
+      background: var(--cream);
+      padding: 7rem 7vw 7rem 5vw;
+    }
+
+    .contact-form { max-width: 480px; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 0.5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(26,39,68,0.15);
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.3s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blush-deep);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      padding: 1rem;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .form-submit::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--blush-deep);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+    .form-submit:hover::before { transform: translateX(0); }
+    .form-submit span { position: relative; z-index: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111827;
+      color: rgba(255,255,255,0.6);
+      padding: 4rem 7vw 2rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand .nav-logo {
+      display: block;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.83rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.7rem;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      transition: all 0.3s;
+    }
+    .social-link:hover {
+      background: var(--blush-deep);
+      border-color: var(--blush-deep);
+      color: var(--white);
+    }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1.3rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul a {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-col ul a:hover { color: var(--blush); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    /* ── FLOATING WHATSAPP ── */
+    .wa-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      z-index: 2000;
+      text-decoration: none;
+      color: white;
+      font-size: 1.5rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: pulse 2s infinite;
+    }
+    .wa-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(-24px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50%       { box-shadow: 0 4px 30px rgba(37,211,102,0.7); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE NAV OVERLAY ── */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.3s;
+    }
+    .mobile-nav a:hover { color: var(--blush); }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 5vw;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: repeat(2, 1fr); }
+      .process-steps::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 8rem 6vw 4rem; }
+      .hero-right { min-height: 50vw; }
+      .hero-overlay-card { display: none; }
+
+      #about { grid-template-columns: 1fr; }
+      .about-visual { min-height: 300px; }
+      .about-content { padding: 4rem 6vw; }
+      .about-accent-box { top: 1.5rem; right: 1.5rem; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      #services { padding: 5rem 6vw; }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .gallery-item:nth-child(1) { grid-row: auto; min-height: 220px; grid-column: 1 / 3; }
+
+      .testimonials-grid { grid-template-columns: 1fr; }
+      #testimonials::before { font-size: 15rem; }
+
+      #contact { grid-template-columns: 1fr; }
+      .contact-left { padding: 5rem 6vw; }
+      .contact-right { padding: 4rem 6vw; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .process-steps { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .process-steps { grid-template-columns: 1fr; }
+      .about-features { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════ NAV ══════════════════════ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Machine <span>Home</span> Decor</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+  <button class="hamburger" onclick="openMobileNav()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-close" onclick="closeMobileNav()">✕</button>
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#gallery" onclick="closeMobileNav()">Gallery</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Reviews</a>
+  <a href="#contact" onclick="closeMobileNav()">Get a Quote</a>
+</div>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Zimbabwe's Premier Interior Decor Studio</p>
+    <h1 class="hero-title">
+      Where Every Space<br><em>Tells a Story</em>
+    </h1>
+    <p class="hero-desc">
+      From luxurious curtains to bespoke bedding and handpicked cushions — we transform your home into a haven of beauty, comfort, and timeless elegance.
+    </p>
+    <div class="hero-buttons">
+      <a href="#services" class="btn-primary"><span>Explore Services</span></a>
+      <a href="#contact" class="btn-outline">Book Consultation</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img-cell">
+        <svg viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+          <!-- Curtain illustration -->
+          <rect x="20" y="0" width="260" height="10" fill="#1a2744" rx="2"/>
+          <path d="M20 10 Q50 120 30 240 Q10 360 20 500" stroke="#1a2744" stroke-width="3" fill="none"/>
+          <path d="M280 10 Q250 120 270 240 Q290 360 280 500" stroke="#1a2744" stroke-width="3" fill="none"/>
+          <ellipse cx="150" cy="250" rx="80" ry="120" fill="#1a2744" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="hero-img-cell">
+        <!-- Bed illustration -->
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="140" width="240" height="80" rx="4" fill="#1a2744" opacity="0.4"/>
+          <rect x="20" y="100" width="260" height="50" rx="4" fill="#1a2744" opacity="0.5"/>
+          <rect x="50" y="60" width="80" height="50" rx="4" fill="#1a2744" opacity="0.4"/>
+          <rect x="170" y="60" width="80" height="50" rx="4" fill="#1a2744" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="hero-img-cell">
+        <!-- Cushion illustration -->
+        <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="40" y="60" width="220" height="150" rx="20" fill="#1a2744" opacity="0.4"/>
+          <ellipse cx="150" cy="135" rx="80" ry="50" fill="#1a2744" opacity="0.2"/>
+          <circle cx="150" cy="135" r="15" fill="#1a2744" opacity="0.3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="hero-overlay-card">
+      <div class="overlay-card-label">Happy Clients</div>
+      <div class="overlay-card-value">500+</div>
+      <div class="overlay-card-sub">Across Zimbabwe</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ MARQUEE ══════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item"><span class="marquee-dot"></span> Curtains & Drapes</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Luxury Bedding</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Fine Linen</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Designer Cushions</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Interior Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Home Styling</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Custom Orders</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Free Consultations</div>
+    <!-- Duplicate for seamless loop -->
+    <div class="marquee-item"><span class="marquee-dot"></span> Curtains & Drapes</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Luxury Bedding</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Fine Linen</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Designer Cushions</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Interior Design</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Home Styling</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Custom Orders</div>
+    <div class="marquee-item"><span class="marquee-dot"></span> Free Consultations</div>
+  </div>
+</div>
+
+<!-- ══════════════════════ ABOUT ══════════════════════ -->
+<section id="about">
+  <div class="about-visual">
+    <!-- Decorative pattern -->
+    <svg class="about-pattern" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="diamond" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect x="20" y="0" width="14" height="14" transform="rotate(45 20 7)" fill="none" stroke="#e8a0b0" stroke-width="0.8"/>
+        </pattern>
+      </defs>
+      <rect width="400" height="600" fill="url(#diamond)"/>
+      <!-- Decorative large circle -->
+      <circle cx="200" cy="300" r="150" fill="none" stroke="#e8a0b0" stroke-width="1" stroke-dasharray="8 4" opacity="0.5"/>
+      <circle cx="200" cy="300" r="100" fill="none" stroke="#c8809a" stroke-width="0.5" opacity="0.4"/>
+    </svg>
+
+    <div class="about-accent-box">
+      <div class="accent-num">8+</div>
+      <div class="accent-label">Years of Excellence</div>
+    </div>
+  </div>
+
+  <div class="about-content reveal">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">Crafting Beautiful<br>Homes with <em>Passion</em></h2>
+    <p class="section-body">
+      Machine Home Decor was born from a love of beautiful spaces. We believe that every home deserves to feel like a sanctuary — a reflection of the people who live in it. From exquisite curtains that frame your world to sumptuous bedding that cradles you to sleep, we bring luxury within reach.
+    </p>
+    <p class="section-body">
+      Based in Zimbabwe, we serve clients across the country with bespoke interior decor solutions, combining quality craftsmanship with a deep understanding of your personal style.
+    </p>
+
+    <div class="about-features">
+      <div class="about-feat">
+        <div class="feat-icon">✦</div>
+        <div class="feat-text">
+          <strong>Premium Quality</strong>
+          Only the finest fabrics and materials
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="feat-icon">✦</div>
+        <div class="feat-text">
+          <strong>Custom Made</strong>
+          Tailored to your exact specifications
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="feat-icon">✦</div>
+        <div class="feat-text">
+          <strong>Free Consultation</strong>
+          Expert advice at no charge
+        </div>
+      </div>
+      <div class="about-feat">
+        <div class="feat-icon">✦</div>
+        <div class="feat-text">
+          <strong>Nationwide Delivery</strong>
+          We deliver across Zimbabwe
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SERVICES ══════════════════════ -->
+<section id="services">
+  <div class="services-header reveal">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title">Our <em>Collections</em></h2>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">🪟</div>
+      <h3 class="service-name">Curtains & Drapes</h3>
+      <div class="service-line"></div>
+      <p class="service-desc">Floor-length, eyelet, pinch-pleat, sheer, blackout — we offer every style, custom-fitted to your windows for a perfect, polished look.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon">🛏</div>
+      <h3 class="service-name">Luxury Bedding</h3>
+      <div class="service-line"></div>
+      <p class="service-desc">Transform your bedroom into a 5-star retreat with our curated bedding sets — duvet covers, throws, bed skirts, and more in stunning designs.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon">🏠</div>
+      <h3 class="service-name">Interior Decor</h3>
+      <div class="service-line"></div>
+      <p class="service-desc">Full-service interior styling for your living room, bedroom, or entire home. We help you choose colours, textures, and layouts that wow.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">🪴</div>
+      <h3 class="service-name">Fine Linen</h3>
+      <div class="service-line"></div>
+      <p class="service-desc">Premium table linen, bath linen, and household linen in cotton, microfibre, and blended fabrics — soft, durable, and beautifully finished.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon">🛋</div>
+      <h3 class="service-name">Cushions & Throws</h3>
+      <div class="service-line"></div>
+      <p class="service-desc">Decorative cushions and throws that add texture, colour, and personality to any space. Mix and match for a look that's uniquely yours.</p>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon">✂️</div>
+      <h3 class="service-name">Custom Orders</h3>
+      <div class="service-line"></div>
+      <p class="service-desc">Have a specific vision in mind? We take custom orders — choose your fabric, pattern, size, and finish for a truly one-of-a-kind piece.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ PROCESS ══════════════════════ -->
+<section id="process">
+  <div class="process-header reveal">
+    <p class="section-eyebrow">How It Works</p>
+    <h2 class="section-title">Your Journey to a <em>Beautiful Home</em></h2>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-circle">01</div>
+      <h3 class="step-title">Consultation</h3>
+      <p class="step-desc">Call or WhatsApp us for a free consultation. Tell us your vision, budget, and style preferences.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-circle">02</div>
+      <h3 class="step-title">Design & Quote</h3>
+      <p class="step-desc">We create a personalised design proposal and provide a detailed, transparent quote with no hidden costs.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-circle">03</div>
+      <h3 class="step-title">Crafting</h3>
+      <p class="step-desc">Our skilled team carefully crafts or sources your chosen pieces with meticulous attention to quality and detail.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-circle">04</div>
+      <h3 class="step-title">Delivery & Fit</h3>
+      <p class="step-desc">We deliver to your door and handle professional installation and fitting, leaving your space picture-perfect.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ GALLERY ══════════════════════ -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-eyebrow">Portfolio</p>
+    <h2 class="section-title">Our <em>Work</em></h2>
+    <p class="section-body" style="max-width:480px;margin:1rem auto 0;text-align:center;color:var(--text-mid);font-size:0.9rem;">
+      A glimpse into the beautiful spaces we've transformed across Zimbabwe.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <svg class="gallery-svg" viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="280" height="8" fill="#1a2744" rx="2"/>
+        <path d="M10 18 Q40 130 20 260 Q0 390 10 500" stroke="#1a2744" stroke-width="4" fill="none"/>
+        <path d="M290 18 Q260 130 280 260 Q300 390 290 500" stroke="#1a2744" stroke-width="4" fill="none"/>
+      </svg>
+      <div class="gallery-label">Curtains</div>
+    </div>
+    <div class="gallery-item">
+      <svg class="gallery-svg" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="100" width="260" height="120" rx="6" fill="white" opacity="0.4"/>
+        <rect x="20" y="60" width="260" height="50" rx="4" fill="white" opacity="0.5"/>
+        <rect x="50" y="30" width="70" height="40" rx="4" fill="white" opacity="0.4"/>
+        <rect x="180" y="30" width="70" height="40" rx="4" fill="white" opacity="0.4"/>
+      </svg>
+      <div class="gallery-label">Bedding</div>
+    </div>
+    <div class="gallery-item">
+      <svg class="gallery-svg" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="30" y="50" width="240" height="160" rx="20" fill="white" opacity="0.4"/>
+        <circle cx="150" cy="130" r="20" fill="white" opacity="0.5"/>
+        <rect x="60" y="80" width="60" height="100" rx="10" fill="white" opacity="0.3"/>
+        <rect x="180" y="80" width="60" height="100" rx="10" fill="white" opacity="0.3"/>
+      </svg>
+      <div class="gallery-label">Cushions</div>
+    </div>
+    <div class="gallery-item">
+      <svg class="gallery-svg" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="30" width="260" height="180" rx="4" fill="white" opacity="0.3"/>
+        <line x1="20" y1="70" x2="280" y2="70" stroke="white" stroke-width="1" opacity="0.4"/>
+        <line x1="20" y1="110" x2="280" y2="110" stroke="white" stroke-width="1" opacity="0.4"/>
+        <line x1="20" y1="150" x2="280" y2="150" stroke="white" stroke-width="1" opacity="0.4"/>
+      </svg>
+      <div class="gallery-label" style="color:white">Linen</div>
+    </div>
+    <div class="gallery-item">
+      <svg class="gallery-svg" viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+        <rect x="40" y="40" width="220" height="160" rx="8" fill="white" opacity="0.3"/>
+        <rect x="60" y="60" width="80" height="120" rx="6" fill="white" opacity="0.3"/>
+        <rect x="160" y="60" width="80" height="120" rx="6" fill="white" opacity="0.3"/>
+        <circle cx="150" cy="120" r="30" fill="white" opacity="0.2"/>
+      </svg>
+      <div class="gallery-label" style="color:white">Interiors</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ TESTIMONIALS ══════════════════════ -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <p class="section-eyebrow">Client Stories</p>
+    <h2 class="section-title">What Our Clients <em>Say</em></h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testimonial-text">"Machine Home Decor completely transformed my living room. The curtains they made are absolutely stunning — exactly the colour and drape I had in my mind. Professional from start to finish!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">T</div>
+        <div>
+          <div class="author-name">Thandi Moyo</div>
+          <div class="author-loc">Bulawayo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testimonial-text">"I ordered bedding and cushions for my master bedroom and the quality exceeded all my expectations. Delivery was prompt and the fitting service was excellent. Highly recommend!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div>
+          <div class="author-name">Rutendo Chikwanda</div>
+          <div class="author-loc">Harare</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal">
+      <div class="stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div>
+      <p class="testimonial-text">"From the consultation to the final installation, Machine Home Decor was incredibly professional. My home looks like a magazine feature now. Worth every cent!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">N</div>
+        <div>
+          <div class="author-name">Nomsa Dube</div>
+          <div class="author-loc">Gweru</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CONTACT ══════════════════════ -->
+<section id="contact">
+  <div class="contact-left">
+    <p class="section-eyebrow">Get In Touch</p>
+    <h2 class="section-title">Let's Create Your<br><em>Dream Space</em></h2>
+    <p class="section-body">
+      Ready to transform your home? Reach out to us for a free consultation. We'd love to bring your vision to life.
+    </p>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value">0771 083 156 &nbsp;|&nbsp; 0772 647 137</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">machinehomedecor@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Zimbabwe — Nationwide Service</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">Mon – Sat: 8:00 AM – 6:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <div class="contact-form reveal">
+      <p class="section-eyebrow">Send a Message</p>
+      <h2 class="section-title" style="font-size:1.8rem;margin-bottom:2rem">Request a <em>Free Quote</em></h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Your first name"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Your last name"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" placeholder="+263 7XX XXX XXX"/>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com"/>
+      </div>
+
+      <div class="form-group">
+        <label>Service Interested In</label>
+        <select>
+          <option value="">— Select a service —</option>
+          <option>Curtains & Drapes</option>
+          <option>Luxury Bedding</option>
+          <option>Interior Decor</option>
+          <option>Fine Linen</option>
+          <option>Cushions & Throws</option>
+          <option>Custom Order</option>
+          <option>Multiple Services</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Tell Us About Your Project</label>
+        <textarea placeholder="Describe your space, style preferences, budget range, or any questions you have…"></textarea>
+      </div>
+
+      <button class="form-submit" onclick="submitForm(event)">
+        <span>Send My Request →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">Machine <span>Home</span> Decor</a>
+      <p class="footer-tagline">Transforming houses into homes across Zimbabwe — one beautiful space at a time.</p>
+      <div class="social-links">
+        <a href="https://wa.me/263771083156" target="_blank" class="social-link" title="WhatsApp">💬</a>
+        <a href="mailto:machinehomedecor@gmail.com" class="social-link" title="Email">✉</a>
+        <a href="#" class="social-link" title="Facebook">f</a>
+        <a href="#" class="social-link" title="Instagram">📸</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Curtains & Drapes</a></li>
+        <li><a href="#services">Luxury Bedding</a></li>
+        <li><a href="#services">Interior Decor</a></li>
+        <li><a href="#services">Fine Linen</a></li>
+        <li><a href="#services">Cushions & Throws</a></li>
+        <li><a href="#services">Custom Orders</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#gallery">Portfolio</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+263771083156">0771 083 156</a></li>
+        <li><a href="tel:+263772647137">0772 647 137</a></li>
+        <li><a href="mailto:machinehomedecor@gmail.com">machinehomedecor@gmail.com</a></li>
+        <li><a href="#contact">Get a Free Quote</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Machine Home Decor. All rights reserved.</p>
+    <p>Crafted with ♥ for beautiful homes in Zimbabwe</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/263771083156?text=Hello!%20I%20found%20your%20website%20and%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" class="wa-btn" title="Chat on WhatsApp">
+  💬
+</a>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile nav
+  function openMobileNav() {
+    document.getElementById('mobileNav').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Form submit
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.innerHTML = '<span>✓ Message Sent! We will be in touch soon.</span>';
+    btn.style.background = '#2a7a4f';
+    setTimeout(() => {
+      btn.innerHTML = '<span>Send My Request →</span>';
+      btn.style.background = '';
+    }, 4000);
+  }
+</script>
+</body>
+</html>
